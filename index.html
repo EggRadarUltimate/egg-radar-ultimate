@@ -91,12 +91,23 @@ async function scan(){
  try{
   // Consultar hasta 3 páginas por ciclo.
   for(let page=0;page<3;page++){
-   let url="https://games.roblox.com/v1/games/"+PLACE_ID+
-   "/servers/Public?sortOrder=Asc&limit=100";
-   if(cursor)url+="&cursor="+encodeURIComponent(cursor);
-   const response=await fetch(url);
-   if(!response.ok)throw Error("Roblox respondió: "+response.status);
-   const result=await response.json();
+   
+let url="https://crimson-union-becdegg-radar-ultimate.maria1977miravalle.workers.dev/servers?placeId="+PLACE_ID;
+
+if(cursor)url+="&cursor="+encodeURIComponent(cursor);
+
+const response=await fetch(url);
+
+if(!response.ok)throw Error("Worker respondió: "+response.status);
+
+const result=await response.json();
+
+if(!result.success)throw Error("No se pudo consultar Roblox");
+
+all.push(...(result.servers||[]));
+
+cursor=result.nextPageCursor;
+
    all.push(...(result.data||[]));
    cursor=result.nextPageCursor;
    if(!cursor)break;

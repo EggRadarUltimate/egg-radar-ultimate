@@ -1,105 +1,143 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EGG RADAR ULTIMATE</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#080b12;color:#edf2ff;
- font-family:Arial,sans-serif;padding:18px;
-}
-header{text-align:center;padding:20px 0}
-h1{font-size:27px;color:#a78bfa;margin:8px 0}
-.sub{color:#8994aa;font-size:12px}
-.status{
- display:inline-block;background:#17251f;color:#64e6a1;
- padding:8px 13px;border-radius:20px;font-size:12px;
-}
+body{margin:0;padding:18px;background:#080b12;color:#edf2ff;font-family:Arial}
+header{text-align:center;padding:18px}
+h1{color:#b18aff;font-size:27px}
+small,.muted{color:#9ba8bd}
+.status{color:#64e6a1;background:#17251f;padding:9px 15px;border-radius:20px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{
- background:#111827;border:1px solid #263247;
- border-radius:14px;padding:17px;margin-bottom:12px;
-}
-.card h3{font-size:13px;color:#9caac1;margin:0 0 12px}
-.number{font-size:25px;font-weight:bold}
-.purple{color:#bb9cff}
-.gold{color:#ffd36a}
-.green{color:#65e6a1}
-.red{color:#ff7777}
-.full{grid-column:1/-1}
-button{
- width:100%;padding:14px;border:0;border-radius:10px;
- background:#8055db;color:white;font-weight:bold;
- font-size:14px;margin-top:10px;
-}
-button:active{opacity:.8}
-.item{
- padding:13px 0;border-bottom:1px solid #273044;
- font-size:13px;display:flex;justify-content:space-between;
-}
-footer{text-align:center;color:#68748a;font-size:11px;padding:22px}
+.card{background:#111827;border:1px solid #29364c;border-radius:14px;padding:16px;margin-bottom:13px}
+h3{font-size:14px;color:#aab8ce}
+.num{font-size:27px;font-weight:bold}
+.purple{color:#bd9aff}.gold{color:#ffd36a}.green{color:#65e6a1}
+button{background:#8055db;color:white;border:0;border-radius:10px;padding:13px;font-weight:bold;width:100%;margin-top:10px}
+.server{border-bottom:1px solid #344056;padding:13px 0}
+.server:last-child{border:0}
+.server b{color:#bba1ff}
+a{color:#bba1ff;text-decoration:none}
+#servers{font-size:13px}
+@media(max-width:350px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
- <div style="font-size:35px">🥚</div>
- <h1>EGG RADAR ULTIMATE</h1>
- <div class="sub">ADVANCED SERVER RADAR</div>
- <br>
- <span class="status">● INTERFAZ ACTIVA</span>
+<div style="font-size:38px">🥚</div>
+<h1>EGG RADAR ULTIMATE</h1>
+<p class="muted">AUTOMATIC SERVER RADAR</p>
+<span class="status" id="status">● PREPARANDO MOTOR</span>
 </header>
 
 <div class="grid">
- <div class="card">
-  <h3>💎 DIVINE</h3>
-  <div class="number purple" id="divine">0</div>
-  <small>Detecciones verificadas</small>
- </div>
- <div class="card">
-  <h3>🔮 SECRET</h3>
-  <div class="number gold" id="secret">0</div>
-  <small>Detecciones verificadas</small>
- </div>
- <div class="card">
-  <h3>📡 SERVIDORES</h3>
-  <div class="number green">0</div>
-  <small>Fuentes conectadas</small>
- </div>
- <div class="card">
-  <h3>⚡ ESTADO</h3>
-  <div class="number red" style="font-size:17px">SIN CONEXIÓN</div>
-  <small>Motor de detección pendiente</small>
- </div>
- <div class="card full">
-  <h3>🎯 CENTRO DE DETECCIÓN</h3>
-  <p style="font-size:13px;color:#aab4c8">
-   El radar está instalado visualmente.
-   Estamos preparando la conexión con fuentes
-   reales de datos para detectar oportunidades.
-  </p>
-  <button onclick="alert('El motor de detección todavía no está conectado. No se han realizado escaneos reales.')">
-   INICIAR ESCANEO
-  </button>
- </div>
- <div class="card full">
-  <h3>📋 REGISTRO DE DETECCIONES</h3>
-  <div class="item">
-   <span>DIVINE</span><span class="purple">Esperando datos</span>
-  </div>
-  <div class="item">
-   <span>SECRET</span><span class="gold">Esperando datos</span>
-  </div>
-  <div class="item">
-   <span>Servidores</span><span>Sin conexión</span>
-  </div>
- </div>
+<div class="card">
+<h3>💎 DIVINE</h3>
+<div class="num purple" id="divine">0</div>
+<small>Sin verificar</small>
 </div>
-<footer>
- EGG RADAR ULTIMATE · VERSION 1.0<br>
- Interfaz inicial · Motor de datos pendiente
-</footer>
+<div class="card">
+<h3>🔮 SECRET</h3>
+<div class="num gold" id="secret">0</div>
+<small>Sin verificar</small>
+</div>
+<div class="card">
+<h3>📡 SERVIDORES</h3>
+<div class="num green" id="total">0</div>
+<small>Encontrados</small>
+</div>
+<div class="card">
+<h3>👥 JUGADORES</h3>
+<div class="num" id="players">0</div>
+<small>En servidores consultados</small>
+</div>
+</div>
+
+<div class="card">
+<h3>🎯 BUSCADOR AUTOMÁTICO</h3>
+<p class="muted" id="message">Preparando conexión con Roblox...</p>
+<button onclick="scan()">🔍 ESCANEAR AHORA</button>
+<p class="muted">Actualización automática: 30 segundos</p>
+</div>
+
+<div class="card">
+<h3>🌐 SERVIDORES ENCONTRADOS</h3>
+<div id="servers">Esperando primer escaneo...</div>
+</div>
+
+<div class="card">
+<h3>📊 INFORMACIÓN</h3>
+<p class="muted" id="updated">Sin escaneos todavía.</p>
+<p class="muted">Los datos DIVINE y SECRET todavía no están conectados a una fuente de mascotas.</p>
+</div>
+
+<script>
+const PLACE_ID="107778070777162";
+let busy=false;
+
+async function scan(){
+ if(busy)return;
+ busy=true;
+ const status=document.getElementById("status");
+ const message=document.getElementById("message");
+ const list=document.getElementById("servers");
+ status.textContent="● BUSCANDO SERVIDORES";
+ message.textContent="Consultando servidores públicos...";
+ let all=[];
+ let cursor="";
+ try{
+  // Consultar hasta 3 páginas por ciclo.
+  for(let page=0;page<3;page++){
+   let url="https://games.roblox.com/v1/games/"+PLACE_ID+
+   "/servers/Public?sortOrder=Asc&limit=100";
+   if(cursor)url+="&cursor="+encodeURIComponent(cursor);
+   const response=await fetch(url);
+   if(!response.ok)throw Error("Roblox respondió: "+response.status);
+   const result=await response.json();
+   all.push(...(result.data||[]));
+   cursor=result.nextPageCursor;
+   if(!cursor)break;
+  }
+
+  document.getElementById("total").textContent=all.length;
+  document.getElementById("players").textContent=
+   all.reduce((sum,s)=>sum+(s.playing||0),0);
+
+  if(!all.length){
+   list.textContent="No se encontraron servidores en esta consulta.";
+  }else{
+   list.innerHTML=all.map((s,i)=>{
+    const free=Math.max(0,(s.maxPlayers||0)-(s.playing||0));
+    const join="https://www.roblox.com/games/start?placeId="+
+     PLACE_ID+"&gameInstanceId="+encodeURIComponent(s.id);
+    return `<div class="server">
+    <b>Servidor ${i+1}</b><br>
+    Jugadores: ${s.playing}/${s.maxPlayers}<br>
+    Espacios libres: ${free}<br>
+    Ping: ${s.ping??"No disponible"} ms<br>
+    FPS: ${s.fps??"No disponible"}<br>
+    <a href="${join}" target="_blank" rel="noopener">ENTRAR AL SERVIDOR ↗</a>
+    </div>`;
+   }).join("");
+  }
+  status.textContent="● CONEXIÓN ACTIVA";
+  message.textContent="Consulta completada correctamente.";
+  document.getElementById("updated").textContent=
+   "Última actualización: "+new Date().toLocaleString();
+ }catch(e){
+  status.textContent="● ERROR DE CONEXIÓN";
+  message.textContent=
+   "No se pudo consultar Roblox desde esta página: "+e.message+
+   ". Puede requerirse un intermediario seguro.";
+ }finally{
+  busy=false;
+ }
+}
+scan();
+setInterval(scan,30000);
+</script>
 </body>
 </html>

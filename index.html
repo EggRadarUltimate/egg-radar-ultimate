@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EGG RADAR ULTIMATE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080b12;color:#edf2ff;
+ font-family:Arial,sans-serif;padding:18px;
+}
+header{text-align:center;padding:20px 0}
+h1{font-size:27px;color:#a78bfa;margin:8px 0}
+.sub{color:#8994aa;font-size:12px}
+.status{
+ display:inline-block;background:#17251f;color:#64e6a1;
+ padding:8px 13px;border-radius:20px;font-size:12px;
+}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{
+ background:#111827;border:1px solid #263247;
+ border-radius:14px;padding:17px;margin-bottom:12px;
+}
+.card h3{font-size:13px;color:#9caac1;margin:0 0 12px}
+.number{font-size:25px;font-weight:bold}
+.purple{color:#bb9cff}
+.gold{color:#ffd36a}
+.green{color:#65e6a1}
+.red{color:#ff7777}
+.full{grid-column:1/-1}
+button{
+ width:100%;padding:14px;border:0;border-radius:10px;
+ background:#8055db;color:white;font-weight:bold;
+ font-size:14px;margin-top:10px;
+}
+button:active{opacity:.8}
+.item{
+ padding:13px 0;border-bottom:1px solid #273044;
+ font-size:13px;display:flex;justify-content:space-between;
+}
+footer{text-align:center;color:#68748a;font-size:11px;padding:22px}
+</style>
+</head>
+<body>
+<header>
+ <div style="font-size:35px">🥚</div>
+ <h1>EGG RADAR ULTIMATE</h1>
+ <div class="sub">ADVANCED SERVER RADAR</div>
+ <br>
+ <span class="status">● INTERFAZ ACTIVA</span>
+</header>
+
+<div class="grid">
+ <div class="card">
+  <h3>💎 DIVINE</h3>
+  <div class="number purple" id="divine">0</div>
+  <small>Detecciones verificadas</small>
+ </div>
+ <div class="card">
+  <h3>🔮 SECRET</h3>
+  <div class="number gold" id="secret">0</div>
+  <small>Detecciones verificadas</small>
+ </div>
+ <div class="card">
+  <h3>📡 SERVIDORES</h3>
+  <div class="number green">0</div>
+  <small>Fuentes conectadas</small>
+ </div>
+ <div class="card">
+  <h3>⚡ ESTADO</h3>
+  <div class="number red" style="font-size:17px">SIN CONEXIÓN</div>
+  <small>Motor de detección pendiente</small>
+ </div>
+ <div class="card full">
+  <h3>🎯 CENTRO DE DETECCIÓN</h3>
+  <p style="font-size:13px;color:#aab4c8">
+   El radar está instalado visualmente.
+   Estamos preparando la conexión con fuentes
+   reales de datos para detectar oportunidades.
+  </p>
+  <button onclick="alert('El motor de detección todavía no está conectado. No se han realizado escaneos reales.')">
+   INICIAR ESCANEO
+  </button>
+ </div>
+ <div class="card full">
+  <h3>📋 REGISTRO DE DETECCIONES</h3>
+  <div class="item">
+   <span>DIVINE</span><span class="purple">Esperando datos</span>
+  </div>
+  <div class="item">
+   <span>SECRET</span><span class="gold">Esperando datos</span>
+  </div>
+  <div class="item">
+   <span>Servidores</span><span>Sin conexión</span>
+  </div>
+ </div>
+</div>
+<footer>
+ EGG RADAR ULTIMATE · VERSION 1.0<br>
+ Interfaz inicial · Motor de datos pendiente
+</footer>
+</body>
+</html>

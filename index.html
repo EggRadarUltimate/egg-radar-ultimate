@@ -1,274 +1,273 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EGG RADAR ULTIMATE</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:15px;background:#080b12;color:#edf2ff;font-family:Arial}
-header{text-align:center;padding:15px}
-h1{color:#b18aff;font-size:25px}
-h3{font-size:14px;color:#aab8ce}
-small,.muted{color:#9ba8bd}
-.status{color:#64e6a1;background:#17251f;padding:9px 15px;border-radius:20px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card{background:#111827;border:1px solid #29364c;border-radius:14px;padding:15px;margin-bottom:12px}
-.num{font-size:25px;font-weight:bold}
-.purple{color:#bd9aff}
-.gold{color:#ffd36a}
-.green{color:#65e6a1}
-.blue{color:#69c8ff}
-button{background:#8055db;color:white;border:0;border-radius:10px;padding:13px;font-weight:bold;width:100%;margin-top:10px}
-.server{border-bottom:1px solid #344056;padding:13px 0;font-size:13px}
-.server b{color:#bba1ff}
-a{color:#bba1ff;text-decoration:none}
-#servers{font-size:13px}
-input{width:100%;padding:11px;border-radius:9px;border:1px solid #344056;background:#080b12;color:white;margin-top:8px}
-.badge{display:inline-block;padding:5px 9px;border-radius:8px;background:#253047;color:#bba1ff;font-size:11px}
-@media(max-width:350px){.grid{grid-template-columns:1fr}}
+body{margin:0;background:#080d18;color:#edf3ff;font-family:Arial,sans-serif;padding:16px}
+.container{max-width:850px;margin:auto}
+header{text-align:center;padding:22px 10px}
+h1{font-size:30px;color:#55e6c1;margin:0 0 8px}
+.subtitle{color:#91a4c4;font-size:13px}
+.card{background:#111c2e;border:1px solid #263954;border-radius:15px;padding:17px;margin:14px 0}
+h2{font-size:17px;margin:0 0 13px;color:#75e8d0}
+.counter{text-align:center}
+#phase{font-size:20px;font-weight:bold;margin:12px 0}
+#timer{font-size:48px;font-weight:bold;color:#55e6c1}
+.small{font-size:12px;color:#91a4c4;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:#0b1423;padding:13px 5px;border-radius:10px;text-align:center}
+.stat strong{display:block;font-size:24px;color:#55e6c1}
+.stat span{font-size:11px;color:#aab9d0}
+button{background:#24c9a5;color:#07131a;border:0;border-radius:9px;padding:12px 17px;font-weight:bold;font-size:14px}
+button:disabled{opacity:.5}
+.server{background:#0b1423;border:1px solid #253750;padding:13px;border-radius:11px;margin:10px 0}
+.server h3{margin:0 0 8px;font-size:14px;overflow-wrap:anywhere}
+.server p{font-size:12px;color:#b8c7dc;margin:5px 0}
+.server a{display:inline-block;margin-top:8px;color:#55e6c1;font-weight:bold;text-decoration:none}
+#status{font-size:13px;line-height:1.5;color:#b9c9df;margin-top:12px}
+#servers{margin-top:12px}
+input{accent-color:#24c9a5}
+footer{text-align:center;color:#71839e;font-size:11px;padding:20px}
+@media(max-width:420px){h1{font-size:25px}#timer{font-size:40px}}
 </style>
 </head>
 <body>
+<div class="container">
 
 <header>
-<div style="font-size:38px">🥚</div>
-<h1>EGG RADAR ULTIMATE</h1>
-<p class="muted">INDEPENDENT AUTOMATIC SERVER RADAR</p>
-<span class="status" id="status">● INICIANDO MOTOR</span>
+<h1>🥚 EGG RADAR ULTIMATE</h1>
+<div class="subtitle">Roblox · Buscador de servidores públicos</div>
 </header>
 
-<div class="card">
-<h3>🌙 CONTADOR GLOBAL DE CICLOS</h3>
-<div class="num purple" id="cycleNumber">Ciclo --</div>
-<p id="nightStatus" class="muted">Calculando...</p>
-<div class="num green" id="cycleTimer">--:--</div>
-<small id="cycleDescription">Próximo inicio de noche</small>
-<p class="muted">Ciclo de 5 minutos · Noche de 10 segundos</p>
-<span class="badge">Sincronización provisional</span>
-</div>
+<section class="card counter">
+<h2>🌙 CONTADOR DEL CICLO</h2>
+<div id="phase">Calculando ciclo...</div>
+<div id="timer">00:00</div>
+<p class="small">Ciclo provisional de 5 minutos: 4:50 de día y 0:10 de noche. La sincronización depende de la referencia horaria configurada.</p>
+</section>
 
-<div class="grid">
-<div class="card">
-<h3>💎 DIVINE</h3>
-<div class="num purple" id="divine">0</div>
-<small>Detecciones verificadas</small>
+<section class="card">
+<h2>🏆 DETECCIONES ESPECIALES</h2>
+<div class="stats">
+<div class="stat"><strong id="divine">0</strong><span>DIVINE</span></div>
+<div class="stat"><strong id="secret">0</strong><span>SECRET</span></div>
+<div class="stat"><strong id="eternal">0</strong><span>ETERNAL</span></div>
 </div>
-<div class="card">
-<h3>🔮 SECRET</h3>
-<div class="num gold" id="secret">0</div>
-<small>Detecciones verificadas</small>
-</div>
-<div class="card">
-<h3>🌌 ETERNAL</h3>
-<div class="num blue" id="eternal">0</div>
-<small>Detecciones verificadas</small>
-</div>
-<div class="card">
-<h3>📡 SERVIDORES</h3>
-<div class="num green" id="total">0</div>
-<small>Encontrados</small>
-</div>
-</div>
+<p class="small">Las detecciones aparecerán cuando conectemos una fuente real de anuncios del juego.</p>
+</section>
 
-<div class="card">
-<h3>🎯 BUSCADOR AUTOMÁTICO</h3>
-<p class="muted" id="message">Preparando conexión con Roblox...</p>
-<button onclick="scan()">🔍 ESCANEAR AHORA</button>
-<p class="muted">Actualización automática: 30 segundos</p>
-</div>
+<section class="card">
+<h2>🌐 BUSCADOR AUTOMÁTICO</h2>
+<p class="small">Busca servidores públicos y muestra jugadores, espacios disponibles y acceso al servidor.</p>
+<button id="scanButton" onclick="scanServers()">🔄 BUSCAR SERVIDORES</button>
+<div id="status">Preparando conexión...</div>
+<div id="servers"></div>
+</section>
 
-<div class="card">
-<h3>👥 JUGADORES ENCONTRADOS</h3>
-<div class="num green" id="players">0</div>
-<small>Jugadores en servidores consultados</small>
-</div>
-
-<div class="card">
-<h3>🌐 SERVIDORES PÚBLICOS</h3>
-<div id="servers">Esperando primer escaneo...</div>
-</div>
-
-<div class="card">
-<h3>🐾 REGISTRO DE MASCOTAS</h3>
-<p class="muted">Las detecciones se mostrarán cuando exista una fuente real de anuncios o eventos del juego.</p>
-<div id="detections" class="muted">Sin detecciones verificadas.</div>
-</div>
-
-<div class="card">
-<h3>💰 GANANCIAS POR SEGUNDO</h3>
-<p class="muted">El ranking se activará cuando se reciban datos verificables de mascotas.</p>
-<div id="earnings">Esperando datos reales...</div>
-</div>
-
-<div class="card">
-<h3>📊 INFORMACIÓN DEL SISTEMA</h3>
-<p class="muted" id="updated">Sin escaneos todavía.</p>
-<p class="muted">Los servidores públicos no proporcionan automáticamente el contenido de los huevos.</p>
-<p class="muted">EGG RADAR ULTIMATE es independiente de VYROX.</p>
+<footer>EGG RADAR ULTIMATE · Proyecto independiente</footer>
 </div>
 
 <script>
 "use strict";
 
-const PLACE_ID="107778070777162";
-const WORKER="https://crimson-union-becdegg-radar-ultimate.maria1977miravalle.workers.dev/servers";
+const PLACE_ID = "107778070777162";
+const WORKER = "https://crimson-union-becdegg-radar-ultimate.maria1977miravalle.workers.dev/servers";
 
-let busy=false;
+// Referencia provisional: 02:39:46, hora local.
+const NIGHT_REFERENCE = 2*3600 + 39*60 + 46;
+const CYCLE_SECONDS = 300;
+const NIGHT_SECONDS = 10;
 
-// REFERENCIA PROVISIONAL DEL INICIO DE NOCHE
-// Hora local: 02:39:46
-const NIGHT_REFERENCE=2*3600+39*60+46;
-const CYCLE_SECONDS=300;
-const NIGHT_SECONDS=10;
+let scanning = false;
+let lastServers = [];
 
 function updateCycle(){
-  const now=new Date();
+  const now = new Date();
+  const seconds = now.getHours()*3600 + now.getMinutes()*60 + now.getSeconds();
+  const elapsed = ((seconds - NIGHT_REFERENCE) % CYCLE_SECONDS + CYCLE_SECONDS) % CYCLE_SECONDS;
+  const isNight = elapsed >= CYCLE_SECONDS - NIGHT_SECONDS;
+  const remaining = isNight
+    ? CYCLE_SECONDS - elapsed
+    : CYCLE_SECONDS - NIGHT_SECONDS - elapsed;
 
-  const current=
-    now.getHours()*3600+
-    now.getMinutes()*60+
-    now.getSeconds()+
-    now.getMilliseconds()/1000;
+  document.getElementById("phase").textContent = isNight ? "🌙 NOCHE" : "☀️ DÍA";
+  document.getElementById("timer").textContent =
+    "00:" + String(remaining).padStart(2,"0");
+}
+setInterval(updateCycle,250);
+updateCycle();
 
-  const elapsed=
-    ((current-NIGHT_REFERENCE)%86400+86400)%86400;
-
-  const phase=elapsed%CYCLE_SECONDS;
-  const cycle=Math.floor(elapsed/CYCLE_SECONDS)+1;
-
-  const timer=document.getElementById("cycleTimer");
-  const number=document.getElementById("cycleNumber");
-  const status=document.getElementById("nightStatus");
-  const description=document.getElementById("cycleDescription");
-
-  number.textContent="Ciclo estimado "+cycle+"/288";
-
-  let remaining;
-
-  if(phase<NIGHT_SECONDS){
-    remaining=NIGHT_SECONDS-phase;
-    status.textContent="🌙 NOCHE ACTIVA";
-    description.textContent="Termina la noche en:";
-  }else{
-    remaining=CYCLE_SECONDS-phase;
-    status.textContent="☀️ CICLO EN CURSO";
-    description.textContent="Próximo inicio de noche:";
-  }
-
-  const minutes=Math.floor(remaining/60);
-  const seconds=Math.floor(remaining%60);
-
-  timer.textContent=
-    String(minutes).padStart(2,"0")+":"+
-    String(seconds).padStart(2,"0");
+function getServerId(server){
+  return server.id || server.guid || server.serverId || "";
 }
 
-// BUSCADOR DE SERVIDORES
-async function scan(){
-  if(busy)return;
-  busy=true;
+function getServerPlayers(server){
+  return Number(server.playing ?? server.playerCount ?? 0);
+}
 
-  const status=document.getElementById("status");
-  const message=document.getElementById("message");
-  const list=document.getElementById("servers");
+function getServerMaxPlayers(server){
+  return Number(server.maxPlayers ?? server.max_players ?? 0);
+}
 
-  status.textContent="● BUSCANDO SERVIDORES";
-  message.textContent="Consultando servidores públicos...";
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
 
-  let all=[];
-  let cursor="";
+async function requestPage(cursor){
+  let url = WORKER + "?placeId=" + encodeURIComponent(PLACE_ID);
 
+  // Solo enviar cursor cuando realmente existe.
+  if(cursor){
+    url += "&cursor=" + encodeURIComponent(cursor);
+  }
+
+  const response = await fetch(url,{
+    method:"GET",
+    cache:"no-store",
+    headers:{"Accept":"application/json"}
+  });
+
+  if(!response.ok){
+    throw new Error("Worker respondió: " + response.status);
+  }
+
+  const data = await response.json();
+
+  if(data.success === false){
+    throw new Error(data.message || data.error || "El Worker indicó un error.");
+  }
+
+  const servers = Array.isArray(data.servers)
+    ? data.servers
+    : Array.isArray(data.data)
+      ? data.data
+      : null;
+
+  if(!servers){
+    throw new Error("El Worker respondió, pero no encontramos la lista de servidores.");
+  }
+
+  return {
+    servers,
+    cursor: data.nextPageCursor || data.nextCursor || null
+  };
+}
+
+async function scanServers(){
+  if(scanning) return;
+  scanning = true;
+
+  const button = document.getElementById("scanButton");
+  const status = document.getElementById("status");
+  const container = document.getElementById("servers");
+
+  button.disabled = true;
+  button.textContent = "⏳ BUSCANDO...";
+  status.textContent = "Conectando con Cloudflare y consultando Roblox...";
+  
   try{
-    for(let page=0;page<3;page++){
-      let url=WORKER+"?placeId="+PLACE_ID;
+    // Primera página: sin cursor vacío.
+    const first = await requestPage(null);
+    const unique = new Map();
 
-      if(cursor){
-        url+="&cursor="+encodeURIComponent(cursor);
-      }
-
-      const response=await fetch(url);
-
-      if(!response.ok){
-        throw Error("Worker respondió: "+response.status);
-      }
-
-      const result=await response.json();
-
-      if(!result.success){
-        throw Error("No se pudo consultar Roblox");
-      }
-
-      const servers=result.servers??result.data??[];
-      all.push(...servers);
-
-      cursor=result.nextPageCursor;
-
-      if(!cursor)break;
-    }
-
-    // Eliminar duplicados por identificador
-    const unique=new Map();
-    all.forEach(server=>{
-      if(server.id)unique.set(server.id,server);
+    first.servers.forEach(server => {
+      const id = getServerId(server);
+      if(id) unique.set(id,server);
     });
-    all=Array.from(unique.values());
 
-    document.getElementById("total").textContent=all.length;
+    let cursor = first.cursor;
+    let pagesRead = 1;
+    let paginationWarning = "";
 
-    document.getElementById("players").textContent=
-      all.reduce((sum,s)=>sum+(s.playing||0),0);
-
-    if(!all.length){
-      list.textContent="No se encontraron servidores.";
-    }else{
-      list.innerHTML=all.map((s,i)=>{
-        const free=Math.max(
-          0,(s.maxPlayers||0)-(s.playing||0)
-        );
-
-        const join=
-          "https://www.roblox.com/games/start?placeId="+
-          PLACE_ID+"&gameInstanceId="+
-          encodeURIComponent(s.id);
-
-        return `
-          <div class="server">
-          <b>Servidor ${i+1}</b><br>
-          Jugadores: ${s.playing}/${s.maxPlayers}<br>
-          Espacios libres: ${free}<br>
-          Ping: ${s.ping??"No disponible"} ms<br>
-          FPS: ${s.fps??"No disponible"}<br>
-          <a href="${join}" target="_blank" rel="noopener">
-          ENTRAR AL SERVIDOR ↗
-          </a>
-          </div>
-        `;
-      }).join("");
+    // Si una página adicional falla, conservamos los resultados anteriores.
+    while(cursor && pagesRead < 3){
+      try{
+        const next = await requestPage(cursor);
+        next.servers.forEach(server => {
+          const id = getServerId(server);
+          if(id) unique.set(id,server);
+        });
+        cursor = next.cursor;
+        pagesRead++;
+      }catch(error){
+        paginationWarning = " Se conservaron los servidores obtenidos; una página adicional no respondió.";
+        break;
+      }
     }
 
-    status.textContent="● CONEXIÓN ACTIVA";
-    message.textContent="Consulta completada correctamente.";
+    lastServers = Array.from(unique.values());
 
-    document.getElementById("updated").textContent=
-      "Última actualización: "+new Date().toLocaleString();
+    // Ordenar por espacios disponibles.
+    lastServers.sort((a,b) =>
+      (getServerMaxPlayers(b)-getServerPlayers(b)) -
+      (getServerMaxPlayers(a)-getServerPlayers(a))
+    );
+
+    renderServers(lastServers);
+
+    status.textContent =
+      "✅ Conexión correcta. " + lastServers.length +
+      " servidores encontrados. Páginas consultadas: " + pagesRead + "." +
+      paginationWarning;
+
+    if(lastServers.length === 0){
+      status.textContent = "La conexión funcionó, pero Roblox no devolvió servidores públicos disponibles.";
+    }
 
   }catch(error){
-    status.textContent="● ERROR DE CONEXIÓN";
-    message.textContent=
-      "No se pudo consultar Roblox: "+error.message;
+    status.textContent =
+      "❌ No se pudo consultar Roblox: " + error.message +
+      ". Los servidores anteriores se conservarán si existían.";
+
+    if(lastServers.length === 0){
+      container.innerHTML = "";
+    }
   }finally{
-    busy=false;
+    scanning = false;
+    button.disabled = false;
+    button.textContent = "🔄 BUSCAR SERVIDORES";
   }
 }
 
-updateCycle();
-setInterval(updateCycle,250);
+function renderServers(servers){
+  const container = document.getElementById("servers");
 
-scan();
-setInterval(scan,30000);
+  if(!servers.length){
+    container.innerHTML = "<p class='small'>No hay servidores disponibles en esta consulta.</p>";
+    return;
+  }
+
+  container.innerHTML = servers.map((server,index) => {
+    const id = getServerId(server);
+    const players = getServerPlayers(server);
+    const maxPlayers = getServerMaxPlayers(server);
+    const free = Math.max(0,maxPlayers-players);
+    const ping = server.ping ?? server.Ping ?? "N/D";
+    const fps = server.fps ?? server.Fps ?? "N/D";
+    const joinUrl = "https://www.roblox.com/games/start?placeId=" +
+      PLACE_ID + "&gameInstanceId=" + encodeURIComponent(id);
+
+    return `
+      <article class="server">
+        <h3>Servidor #${index+1}</h3>
+        <p>👥 Jugadores: ${players}/${maxPlayers || "?"}</p>
+        <p>🟢 Espacios libres: ${free}</p>
+        <p>📶 Ping: ${escapeHTML(ping)} · FPS: ${escapeHTML(fps)}</p>
+        <p class="small">ID: ${escapeHTML(id)}</p>
+        <a href="${joinUrl}" target="_blank" rel="noopener">🚀 ENTRAR AL SERVIDOR</a>
+      </article>
+    `;
+  }).join("");
+}
+
+// Primera consulta y actualización automática cada 30 segundos.
+scanServers();
+setInterval(scanServers,30000);
 </script>
-
 </body>
 </html>
